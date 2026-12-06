@@ -1,0 +1,47 @@
+import { Routes, Route } from 'react-router-dom';
+import Landing from './pages/Landing.jsx';
+import NotFound from './pages/NotFound.jsx';
+import Login from './pages/auth/Login.jsx';
+import Register from './pages/auth/Register.jsx';
+import Dashboard from './pages/user/Dashboard.jsx';
+import AdminDashboard from './pages/admin/AdminDashboard.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import AppLayout from './layouts/AppLayout.jsx';
+import AuthLayout from './layouts/AuthLayout.jsx';
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Route>
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute roles={['business']}>
+            <AppLayout variant="business">
+              <Dashboard />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute roles={['admin']}>
+            <AppLayout variant="admin">
+              <AdminDashboard />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}

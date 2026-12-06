@@ -1,0 +1,31 @@
+import { useEffect, useState } from 'react';
+import { getAdminRules, seedAdminRules, toggleRule, deleteRule } from '../../services/adminService.js';
+export default function RuleManagement() {
+  const [rules, setRules] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const load = async () => {
+    try { const { rules } = await getAdminRules(); setRules(rules || []); }
+    catch (e) { setError(e.message); }
+    finally { setLoading(false); }
+  };
+  useEffect(() => { load(); }, []);
+  const onSeed = async () => { await seedAdminRules(); await load(); };
+  const onToggle = async (id) => { await toggleRule(id); await load(); };
+  const onDelete = async (id) => { if (window.confirm('Delete this rule?')) { await deleteRule(id); await load(); } };
+  if (loading) return <div className="page-loader"><span className="spinner" /> Loading...</div>;
+  return (
+    <>
+      <div className="page-header"><div><h1>Rule Management</h1><p>{rules.length} rules in the system.</p></div><button className="btn btn-primary" onClick={onSeed}>Seed / Update rules</button></div>
+      {error && <div className="form-error">{error}</div>}
+      <div className="card">
+        {rules.map((r) => (
+          <div key={r._id} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.8rem 0', borderTop: '1px solid var(--border)' }}>
+            <div><strong>{r.ruleCode} - {r.title}</strong><div className="small muted">{r.category} | {r.active ? 'Active' : 'Inactive'} | {r.legalReferences?.map((x) => `${x.instrument} ${x.provision}`).join(', ')}</div></div>
+            <div style={{ display: 'flex', gap: '0.5rem' }}><button className="btn btn-secondary" onClick={() => onToggle(r._id)}>{r.active ? 'Deactivate' : 'Activate'}</button><button className="btn btn-ghost" onClick={() => onDelete(r._id)}>Delete</button></div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}

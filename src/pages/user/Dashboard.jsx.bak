@@ -1,0 +1,78 @@
+import { Link } from 'react-router-dom';
+import { UserRound, ClipboardList, FileText } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext.jsx';
+
+export default function Dashboard() {
+  const { user } = useAuth();
+
+  return (
+    <>
+      <div className="page-header">
+        <div>
+          <h1>Welcome, {user?.fullName?.split(' ')[0] || 'there'}</h1>
+          <p>Your compliance assessment workspace.</p>
+        </div>
+      </div>
+
+      <div className="notice">
+        <span className="notice-strong">Phase 1 complete.</span>{' '}
+        You are signed in and the session is persisted with an HTTP-only
+        cookie. The Business Profile, Assessment and Report modules are being
+        implemented next.
+      </div>
+
+      <div className="grid grid-3">
+        <div className="stat-card">
+          <UserRound size={20} aria-hidden="true" />
+          <div className="stat-label" style={{ marginTop: '0.75rem' }}>
+            Business profile
+          </div>
+          <div className="stat-value">Not created</div>
+          <p className="small muted" style={{ marginTop: '0.5rem' }}>
+            Create it to determine which compliance rules apply to your
+            organisation.
+          </p>
+        </div>
+
+        <div className="stat-card">
+          <ClipboardList size={20} aria-hidden="true" />
+          <div className="stat-label" style={{ marginTop: '0.75rem' }}>
+            Assessments
+          </div>
+          <div className="stat-value">0</div>
+          <p className="small muted" style={{ marginTop: '0.5rem' }}>
+            Start an assessment once your business profile is ready.
+          </p>
+        </div>
+
+        <div className="stat-card">
+          <FileText size={20} aria-hidden="true" />
+          <div className="stat-label" style={{ marginTop: '0.75rem' }}>
+            Reports
+          </div>
+          <div className="stat-value">0</div>
+          <p className="small muted" style={{ marginTop: '0.5rem' }}>
+            Completed assessments appear here with printable reports.
+          </p>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginTop: '1.5rem' }}>
+        <h2 style={{ fontSize: '1.15rem' }}>What happens next</h2>
+        <p className="muted small">
+          The following modules are ready to be built on top of this
+          foundation:
+        </p>
+        <ul className="small" style={{ paddingLeft: '1.2rem', color: 'var(--gray-700)' }}>
+          <li>Business profile (determines applicability of rules).</li>
+          <li>Assessment wizard (structured by compliance category).</li>
+          <li>Rule-based evaluation and recommendations.</li>
+          <li>Assessment history and printable reports.</li>
+        </ul>
+        <p className="small muted" style={{ margin: 0 }}>
+          Back to <Link to="/">home</Link>.
+        </p>
+      </div>
+    </>
+  );
+}

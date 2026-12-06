@@ -1,0 +1,27 @@
+import { useEffect, useState } from 'react';
+import { getAdminUsers, toggleUser } from '../../services/adminService.js';
+export default function UserManagement() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const load = async () => {
+    try { const { users } = await getAdminUsers(); setUsers(users || []); }
+    catch {}
+    finally { setLoading(false); }
+  };
+  useEffect(() => { load(); }, []);
+  const onToggle = async (id) => { await toggleUser(id); await load(); };
+  if (loading) return <div className="page-loader"><span className="spinner" /> Loading...</div>;
+  return (
+    <>
+      <div className="page-header"><div><h1>User Management</h1><p>{users.length} users</p></div></div>
+      <div className="card">
+        {users.map((u) => (
+          <div key={u.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.8rem 0', borderTop: '1px solid var(--border)' }}>
+            <div><strong>{u.fullName}</strong><div className="small muted">{u.email} | {u.role} | {u.isActive ? 'Active' : 'Inactive'}</div></div>
+            <button className="btn btn-secondary" onClick={() => onToggle(u.id)}>{u.isActive ? 'Deactivate' : 'Activate'}</button>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
