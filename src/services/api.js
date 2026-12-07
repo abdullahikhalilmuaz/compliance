@@ -1,5 +1,5 @@
 import axios from 'axios';
-const api = axios.create({ baseURL: 'http://localhost:5000/api', withCredentials: true });
+const api = axios.create({ baseURL: 'https://compliance-backend-e9q8.onrender.com/api', withCredentials: true });
 api.interceptors.response.use(
   (res) => res,
   (err) => {

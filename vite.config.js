@@ -1,17 +1,16 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// /api is proxied to the backend during development.
-// This keeps cookies working without cross-origin complexity.
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
     proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
-        changeOrigin: false
-      }
-    }
-  }
+      "/api": {
+        target: "https://compliance-backend-e9q8.onrender.com",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
 });
